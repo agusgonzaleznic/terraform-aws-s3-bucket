@@ -223,6 +223,9 @@ to `main`. As of 14 November 2026 it runs these jobs:
 | OpenTofu on `examples/test` | `init -upgrade`, `validate`, then `plan -input=false` | OpenTofu 1.12.3, against LocalStack 4.5.0 |
 | Release | On a pull request, says what the merge releases; on `main`, tags and releases it | The shared `version-tag.yml` |
 
+A second workflow, `.github/workflows/markdown-lint.yml`, lints every Markdown file with the shared
+rules in [github-reusable-workflows](https://github.com/agusgonzaleznic/github-reusable-workflows) (check `Markdown / markdownlint`).
+
 The plan is a mock: the example points the AWS provider at LocalStack and the pipeline sets dummy
 credentials, so it shows the module is valid and plans on both tools. It doesn't apply anything and
 it doesn't prove behaviour in a real account. The module declares `>= 1.6` for both tools, and CI
